@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Учет сотрудников</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Учет сотрудников</h1>
+    <button id="btnAdd" class="btn btn-primary">+ Добавить сотрудника</button>
+  </header>
+
+  <section class="toolbar">
+    <input type="text" id="search" placeholder="Поиск по ФИО...">
+    <select id="filterDepartment"><option value="">Все отделы</option></select>
+    <select id="filterPosition"><option value="">Все должности</option></select>
+  </section>
+
+  <main>
+    <table id="employeesTable">
+      <thead>
+        <tr>
+          <th>ФИО</th><th>Дата рождения</th><th>Паспорт</th><th>Контакты</th>
+          <th>Адрес</th><th>Отдел</th><th>Должность</th><th>Зарплата</th>
+          <th>Принят</th><th>Статус</th><th>Действия</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </main>
+
+  <!-- Модальное окно создания/редактирования -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <h2 id="modalTitle">Новый сотрудник</h2>
+      <form id="employeeForm">
+        <label>ФИО <input name="fio" required></label>
+        <label>Дата рождения <input type="date" name="birth_date" required></label>
+        <label>Паспорт (0000 000000) <input name="passport" placeholder="1234 567890" required></label>
+        <label>Телефон (+7 (000) 000-00-00) <input name="contact" placeholder="+7 (900) 000-00-00" required></label>
+        <label>Адрес проживания <input name="address" required></label>
+        <label>Отдел <select name="department_id" required></select></label>
+        <label>Должность <select name="position_id" required></select></label>
+        <label>Зарплата <input type="number" name="salary" min="1" required></label>
+        <label>Дата принятия на работу <input type="date" name="hire_date" required></label>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary">Сохранить</button>
+          <button type="button" id="btnCancel" class="btn">Отмена</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
