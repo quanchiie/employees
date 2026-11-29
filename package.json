@@ -1,0 +1,12 @@
+{
+  "name": "hr-employees",
+  "version": "1.0.0",
+  "description": "Учет сотрудников: HR-приложение",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
